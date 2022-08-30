@@ -1,7 +1,7 @@
 import React from 'react';
 import Card from '../components/card';
 
-export default function Index() {
+export default function About() {
   const title = 'About';
 
   return (
