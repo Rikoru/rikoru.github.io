@@ -1,6 +1,7 @@
 export const g = {
   title: 'Mirela Digital',
   titleCool: 'Mirela▲Digital',
+  author: 'Mirela Taras',
   license: 'MIT License',
   licenseUri: 'https://opensource.org/licenses/MIT',
   getEmail: () => {
