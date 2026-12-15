@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.next/
+out/
+# legacy site, removed in phase 2
+index.html
+etc.html
+src/
+style.css
