@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",
-    "typecheck": "tsc -p ."
+    "typecheck": "next typegen && tsc -p ."
   },
   "dependencies": {
     "@portfolio/tokens": "workspace:*",
