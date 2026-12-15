@@ -25,6 +25,7 @@ pnpm dev          # http://localhost:3000
 pnpm build        # static export to apps/site/out
 pnpm lint
 pnpm typecheck
+pnpm a11y         # axe checks on the built pages, light and dark
 pnpm format
 ```
 
