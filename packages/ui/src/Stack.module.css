@@ -1,0 +1,10 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-3));
+}
+
+/* The gap owns spacing between children, so drop their default block margins. */
+.stack > * {
+  margin-block: 0;
+}
