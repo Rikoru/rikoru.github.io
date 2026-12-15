@@ -1,0 +1,21 @@
+@import "@portfolio/tokens/tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
