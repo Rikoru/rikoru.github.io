@@ -10,7 +10,11 @@ export interface StackProps {
 }
 
 /** Vertical layout primitive. Placeholder for the phase 3 component set. */
-export function Stack({ as: Component = "div", gap = 3, children }: StackProps) {
+export function Stack({
+  as: Component = "div",
+  gap = 3,
+  children,
+}: StackProps) {
   const style = { "--stack-gap": `var(--space-${gap})` } as CSSProperties;
   return (
     <Component className={styles.stack} style={style}>

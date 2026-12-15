@@ -8,9 +8,12 @@
     "./tokens.css": "./src/tokens.css"
   },
   "scripts": {
+    "lint": "eslint .",
     "typecheck": "tsc -p ."
   },
   "devDependencies": {
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.5.1",
     "typescript": "^5.9.0"
   }
 }

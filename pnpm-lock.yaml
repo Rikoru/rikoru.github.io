@@ -51,6 +51,12 @@ importers:
 
   packages/tokens:
     devDependencies:
+      eslint:
+        specifier: ^9.0.0
+        version: 9.39.5
+      eslint-config-next:
+        specifier: ^16.5.1
+        version: 16.5.1(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint@9.39.5)(typescript@5.9.3)
       typescript:
         specifier: ^5.9.0
         version: 5.9.3
@@ -60,6 +66,12 @@ importers:
       '@types/react':
         specifier: ^19.2.0
         version: 19.3.4
+      eslint:
+        specifier: ^9.0.0
+        version: 9.39.5
+      eslint-config-next:
+        specifier: ^16.5.1
+        version: 16.5.1(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint@9.39.5)(typescript@5.9.3)
       react:
         specifier: ^19.2.0
         version: 19.3.1

@@ -15,6 +15,12 @@ export const tokens = {
     3: "var(--space-3)",
     4: "var(--space-4)",
   },
+  font: {
+    sans: "var(--font-sans)",
+  },
+  radius: {
+    2: "var(--radius-2)",
+  },
 } as const;
 
 export type Tokens = typeof tokens;
