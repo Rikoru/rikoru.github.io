@@ -11,7 +11,3 @@
 .intro p {
   margin: 0;
 }
-
-.avatar {
-  padding-block: var(--space-4);
-}
