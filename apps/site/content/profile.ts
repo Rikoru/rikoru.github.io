@@ -71,7 +71,8 @@ export const profile: Profile = {
     },
     {
       title: "CSS Modules migration skill",
-      summary: "An AI agent skill that could be applied to entire projects in the monorepo.",
+      summary:
+        "An AI agent skill that could be applied to entire projects in the monorepo.",
       role: "Designer",
       stack: ["CSS Modules", "AI coding agents"],
     },
