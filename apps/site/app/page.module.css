@@ -1,9 +1,53 @@
-.main {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-3);
+.hero {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5) var(--space-5);
 }
 
-.muted {
+.name {
+  margin: 0;
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+
+.headline {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.intro {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.prose p {
+  margin: 0 0 var(--space-3);
+}
+
+.subhead {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.bullets li + li {
+  margin-top: var(--space-2);
 }

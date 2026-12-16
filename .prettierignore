@@ -3,6 +3,5 @@ pnpm-lock.yaml
 out/
 # legacy site, removed in phase 2
 /index.html
-/etc.html
 /src/
 /style.css
