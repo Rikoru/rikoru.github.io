@@ -29,6 +29,15 @@ pnpm a11y         # axe checks on the built pages, light and dark
 pnpm format
 ```
 
+### Git hooks
+
+`pnpm install` sets up hooks with simple-git-hooks:
+
+- **pre-commit** formats staged files with Prettier (lint-staged)
+- **pre-push** runs `pnpm format:check` and blocks the push if anything is unformatted
+
+Skip once with `SKIP_SIMPLE_GIT_HOOKS=1 git push`. If you pull a change to the hook config, run `pnpm exec simple-git-hooks` to reinstall.
+
 ## Deploy
 
 `.github/workflows/deploy.yml` builds on every pull request and push. The deploy
