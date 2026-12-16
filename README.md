@@ -11,7 +11,7 @@ static export and deployed to GitHub Pages.
 | `packages/tokens` | Design tokens, exposed as CSS custom properties |
 | `packages/ui`     | React components styled with CSS Modules        |
 
-The legacy HTML site (`index.html`, `etc.html`, `src/`, `style.css`, `makefile`)
+The legacy HTML site (`index.html`, `src/`, `style.css`, `makefile`)
 still lives at the repo root and is served by Pages until the switch to the
 Actions deploy.
 
