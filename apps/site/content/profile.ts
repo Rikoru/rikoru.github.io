@@ -52,7 +52,7 @@ export const profile: Profile = {
   about: [
     "I've spent 8+ years building for the web at places like Square, Unbounce and Cozey. These days I'm happiest working where design and engineering meet: shaping component APIs, variant systems and the guides that help designers and developers speak the same language.",
     "At Cozey I defined app-wide CVA variant recipes for our core inputs, swapped a third-party icon package for ~30 custom SVGs from Figma, and co-wrote our UI standards along with a seven-point design-to-code handoff guide. I also built a shared feature-flag library for ~17 engineers and an AI coding-agent skill that migrated ~145 files to CSS Modules.",
-    "I care a lot about accessibility, kind code reviews and leaving a codebase a little softer than I found it 💕",
+    "I care a lot about accessibility, kind code reviews, and making both the product and the codebase a joy to work with 💕",
   ],
   hobbies:
     "Away from the keyboard I doodle, write, sew, do a little leathercraft, play video games, and I'm learning to knit 🧶🎮",
