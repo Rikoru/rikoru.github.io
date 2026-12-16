@@ -1,4 +1,4 @@
-import type { ExternalLink } from "@/content/profile";
+import type { ExternalLink } from "@/content/types";
 import styles from "./LinkList.module.css";
 
 interface LinkListProps {

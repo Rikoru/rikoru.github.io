@@ -1,4 +1,4 @@
-import type { WorkItem } from "@/content/profile";
+import type { WorkItem } from "@/content/types";
 import { TagList } from "./TagList";
 import styles from "./WorkList.module.css";
 

@@ -65,10 +65,7 @@ export default function Home() {
 
       <Section id="experience" title="Experience">
         <Stack gap={3}>
-          <p>
-            {profile.yearsExperience} years building for the web.{" "}
-            {profile.designSystems}
-          </p>
+          <p>{profile.experienceSummary}</p>
           <div>
             <h3 className={styles.subhead}>Highlights</h3>
             <ul className={styles.bullets}>
