@@ -37,9 +37,7 @@ jobs:
           path: apps/site/out
 
   deploy:
-    # Manual only until phase 2 switches the Pages source to GitHub Actions.
-    # Then this becomes: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     # Never cancel a Pages deployment partway through.
