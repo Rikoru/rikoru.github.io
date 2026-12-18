@@ -1,3 +1,5 @@
 pnpm-lock.yaml
 .next/
 out/
+# generated
+packages/tokens/src/tokens.css

@@ -8,10 +8,14 @@
     "./tokens.css": "./src/tokens.css"
   },
   "scripts": {
+    "build": "node src/build.ts",
+    "check": "node src/build.ts --check",
+    "test": "node --test \"src/**/*.test.ts\"",
     "lint": "eslint .",
     "typecheck": "tsc -p ."
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.1",
     "typescript": "^5.9.0"

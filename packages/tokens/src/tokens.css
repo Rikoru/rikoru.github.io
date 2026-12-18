@@ -1,6 +1,35 @@
-:root {
-  color-scheme: light dark;
+/* Generated from src/tokens.ts by src/build.ts. Do not edit by hand. */
 
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.25rem, 5vw + 1rem, 3.5rem);
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+  --radius-1: 0.25rem;
+  --radius-2: 0.5rem;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --content-width: 46rem;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
   --color-bg: #fbfaf8;
   --color-surface: #ffffff;
   --color-fg: #1f1d1a;
@@ -9,32 +38,11 @@
   --color-accent: #a8385f;
   --color-accent-soft: #fbe9f0;
   --color-focus: #a8385f;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 2rem;
-  --space-5: 3rem;
-  --space-6: 5rem;
-
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: clamp(2.25rem, 5vw + 1rem, 3.5rem);
-  --leading-tight: 1.15;
-  --leading-normal: 1.6;
-
-  --radius-1: 0.25rem;
-  --radius-2: 0.5rem;
-  --radius-pill: 999px;
-
-  --content-width: 46rem;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --color-bg: #151413;
     --color-surface: #1e1c1b;
     --color-fg: #f2efe9;
@@ -44,4 +52,16 @@
     --color-accent-soft: #3a2430;
     --color-focus: #f2a7c3;
   }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #151413;
+  --color-surface: #1e1c1b;
+  --color-fg: #f2efe9;
+  --color-muted: #b0a99f;
+  --color-border: #34302d;
+  --color-accent: #f2a7c3;
+  --color-accent-soft: #3a2430;
+  --color-focus: #f2a7c3;
 }
