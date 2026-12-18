@@ -21,9 +21,17 @@ pnpm dev          # http://localhost:3000
 pnpm build        # static export to apps/site/out
 pnpm lint
 pnpm typecheck
+pnpm test         # unit tests in every package
 pnpm a11y         # axe checks on the built pages, light and dark
 pnpm format
 ```
+
+### Design tokens
+
+Tokens live in `packages/tokens/src/tokens.ts`. After editing them, run
+`pnpm --filter @portfolio/tokens build` to regenerate `tokens.css`; the
+tokens test fails if the two are out of sync. Themes follow the OS setting,
+and `data-theme="light"` or `data-theme="dark"` on any element forces one.
 
 ### Git hooks
 
