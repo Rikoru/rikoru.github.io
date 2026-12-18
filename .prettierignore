@@ -1,7 +1,3 @@
 pnpm-lock.yaml
 .next/
 out/
-# legacy site, removed in phase 2
-/index.html
-/src/
-/style.css

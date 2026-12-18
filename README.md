@@ -11,10 +11,6 @@ static export and deployed to GitHub Pages.
 | `packages/tokens` | Design tokens, exposed as CSS custom properties |
 | `packages/ui`     | React components styled with CSS Modules        |
 
-The legacy HTML site (`index.html`, `src/`, `style.css`, `makefile`)
-still lives at the repo root and is served by Pages until the switch to the
-Actions deploy.
-
 ## Develop
 
 Requires Node 22 and pnpm (`corepack enable`).
@@ -41,8 +37,9 @@ Skip once with `SKIP_SIMPLE_GIT_HOOKS=1 git push`. If you pull a change to the h
 ## Deploy
 
 `.github/workflows/deploy.yml` builds on every pull request and push. The deploy
-job publishes `apps/site/out` to GitHub Pages and currently runs only when
-triggered manually, until the Pages source is set to GitHub Actions.
+job publishes `apps/site/out` to GitHub Pages on every push to `main`, and can
+also be run manually. The custom domain (`mirela.ca`) is set in the repo's
+Pages settings, not in a `CNAME` file.
 
 ## License
 
