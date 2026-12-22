@@ -1,26 +1,32 @@
-/**
- * Design tokens. Phase 3 expands these and generates `tokens.css` from them;
- * for now the CSS file is the source of truth and this maps names to variables.
- */
-export const tokens = {
-  color: {
-    bg: "var(--color-bg)",
-    surface: "var(--color-surface)",
-    fg: "var(--color-fg)",
-    muted: "var(--color-muted)",
-    border: "var(--color-border)",
-    accent: "var(--color-accent)",
-    accentSoft: "var(--color-accent-soft)",
-    focus: "var(--color-focus)",
-  },
-  space: {
-    1: "var(--space-1)",
-    2: "var(--space-2)",
-    3: "var(--space-3)",
-    4: "var(--space-4)",
-    5: "var(--space-5)",
-    6: "var(--space-6)",
-  },
-} as const;
+import { varName } from "./css.ts";
+import { color, scales } from "./tokens.ts";
 
-export type Tokens = typeof tokens;
+export { color, scales } from "./tokens.ts";
+export type { ColorTheme, Scales } from "./tokens.ts";
+
+type VarMap<T> = { readonly [K in keyof T]: string };
+
+function refs<T extends Record<string | number, string>>(
+  group: string,
+  values: T,
+): VarMap<T> {
+  return Object.fromEntries(
+    Object.keys(values).map((key) => [key, `var(${varName(group, key)})`]),
+  ) as VarMap<T>;
+}
+
+/**
+ * `var(--…)` references for use in TS (inline styles, charts).
+ * Colors resolve to the active theme at runtime.
+ */
+export const vars = {
+  color: refs("color", color.light),
+  space: refs("space", scales.space),
+  font: refs("font", scales.font),
+  text: refs("text", scales.text),
+  leading: refs("leading", scales.leading),
+  radius: refs("radius", scales.radius),
+  shadow: refs("shadow", scales.shadow),
+  duration: refs("duration", scales.duration),
+  easing: refs("easing", scales.easing),
+} as const;
