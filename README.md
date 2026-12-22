@@ -33,6 +33,14 @@ Tokens live in `packages/tokens/src/tokens.ts`. After editing them, run
 tokens test fails if the two are out of sync. Themes follow the OS setting,
 and `data-theme="light"` or `data-theme="dark"` on any element forces one.
 
+### Component tests
+
+`packages/ui` uses Vitest, React Testing Library and axe-core in jsdom.
+Run `pnpm --filter @portfolio/ui test:watch` while working. Each component
+test should cover behaviour and end with
+`await expect(container).toHaveNoAxeViolations()`. Colour contrast is
+checked separately in a real browser by `pnpm a11y`.
+
 ### Git hooks
 
 `pnpm install` sets up hooks with simple-git-hooks:
