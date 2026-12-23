@@ -1,24 +1,58 @@
-import type { CSSProperties, ElementType, ReactNode } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ElementType } from "react";
 import styles from "./Stack.module.css";
+import { cx } from "./utils/cx";
+import type { PolymorphicProps } from "./utils/polymorphic";
 
-type Gap = 1 | 2 | 3 | 4;
+export const stackVariants = cva(styles.stack, {
+  variants: {
+    direction: { column: styles.column, row: styles.row },
+    gap: {
+      1: styles.gap1,
+      2: styles.gap2,
+      3: styles.gap3,
+      4: styles.gap4,
+      5: styles.gap5,
+      6: styles.gap6,
+    },
+    align: {
+      start: styles.alignStart,
+      center: styles.alignCenter,
+      end: styles.alignEnd,
+      stretch: styles.alignStretch,
+    },
+    wrap: { true: styles.wrap, false: undefined },
+  },
+  defaultVariants: { direction: "column", gap: 3 },
+});
 
-export interface StackProps {
-  as?: ElementType;
-  gap?: Gap;
-  children: ReactNode;
-}
+export type StackVariants = VariantProps<typeof stackVariants>;
 
-/** Vertical layout primitive. Placeholder for the phase 3 component set. */
-export function Stack({
-  as: Component = "div",
-  gap = 3,
-  children,
-}: StackProps) {
-  const style = { "--stack-gap": `var(--space-${gap})` } as CSSProperties;
+export type StackProps<E extends ElementType = "div"> = PolymorphicProps<
+  E,
+  StackVariants
+>;
+
+/**
+ * Lays out children in a column (or row) with token-based spacing.
+ *
+ * @example
+ * <Stack as="ul" direction="row" gap={2} wrap>…</Stack>
+ */
+export function Stack<E extends ElementType = "div">({
+  as,
+  direction,
+  gap,
+  align,
+  wrap,
+  className,
+  ...rest
+}: StackProps<E>) {
+  const Component: ElementType = as ?? "div";
   return (
-    <Component className={styles.stack} style={style}>
-      {children}
-    </Component>
+    <Component
+      className={cx(stackVariants({ direction, gap, align, wrap }), className)}
+      {...rest}
+    />
   );
 }
