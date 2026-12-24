@@ -12,3 +12,7 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 storybook-static/
+
+# visual tests
+packages/ui/visual/test-results/
+packages/ui/visual/report/

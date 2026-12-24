@@ -90,11 +90,16 @@ The a11y addon fails a story with violations, so check its panel while you
 work. Stories are the examples the docs and screenshot tests will reuse, so
 keep them free of mock data that only makes sense in Storybook.
 
+A new story needs a baseline: run `pnpm visual:update` and commit the new
+PNGs. If a state needs a pointer or keyboard to reach it, add it to
+`interactions` or `hovers` in `visual/stories.spec.ts`.
+
 ## Before opening a PR
 
 ```sh
 pnpm --filter @portfolio/ui test
 pnpm storybook            # check every story and the a11y panel
+pnpm visual               # screenshots + axe per story (Docker)
 pnpm lint && pnpm typecheck
 pnpm build && pnpm a11y   # contrast and page-level checks in a real browser
 ```

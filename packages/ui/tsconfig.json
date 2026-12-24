@@ -5,5 +5,12 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["src", "test", "stories", ".storybook", "vitest.config.ts"]
+  "include": [
+    "src",
+    "test",
+    "stories",
+    "visual",
+    ".storybook",
+    "vitest.config.ts"
+  ]
 }

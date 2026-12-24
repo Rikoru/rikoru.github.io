@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: "Regenerate visual baselines and upload them as an artifact"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,9 +42,41 @@ jobs:
         with:
           path: apps/site/out
 
+  # Screenshot and axe tests over every Storybook story. Runs in the pinned
+  # Playwright image so baselines match what `pnpm visual` makes locally.
+  visual:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --ipc=host
+    env:
+      UPDATE: ${{ inputs.update_baselines && '--update-snapshots=all' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @portfolio/ui build-storybook
+      - run: pnpm --filter @portfolio/ui visual:ci $UPDATE
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: |
+            packages/ui/visual/report
+            packages/ui/visual/test-results
+      - if: inputs.update_baselines
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: packages/ui/visual/__screenshots__
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, visual]
     runs-on: ubuntu-latest
     # Never cancel a Pages deployment partway through.
     concurrency:
