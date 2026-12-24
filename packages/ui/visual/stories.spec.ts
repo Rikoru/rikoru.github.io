@@ -25,7 +25,11 @@ const hovers: Record<string, string> = {
 
 for (const { id } of stories) {
   test(id, async ({ page }) => {
-    await page.goto(`/iframe.html?id=${id}&viewMode=story`);
+    // a11y.manual stops the Storybook a11y addon's own axe run, which would
+    // race with ours ("Axe is already running").
+    await page.goto(
+      `/iframe.html?id=${id}&viewMode=story&globals=a11y.manual:!true`,
+    );
     await expect(page.locator("#storybook-root > *").first()).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await interactions[id]?.(page);
