@@ -1,40 +1,51 @@
 import { render, screen } from "@testing-library/react";
+import { createRef } from "react";
 import { describe, expect, it } from "vitest";
 import { Stack } from "./Stack";
 
 describe("Stack", () => {
-  it("renders its children in a div by default", () => {
+  it("renders a column div with the default gap", () => {
     render(
-      <Stack>
+      <Stack data-testid="stack">
         <p>One</p>
-        <p>Two</p>
       </Stack>,
     );
-    const stack = screen.getByText("One").parentElement;
-    expect(stack?.tagName).toBe("DIV");
-    expect(stack).toHaveClass("stack");
-    expect(screen.getByText("Two")).toBeInTheDocument();
+    const stack = screen.getByTestId("stack");
+    expect(stack.tagName).toBe("DIV");
+    expect(stack).toHaveClass("stack", "column", "gap3");
   });
 
-  it("renders as another element via `as`", () => {
+  it("applies direction, gap, align and wrap variants", () => {
     render(
-      <Stack as="ul">
-        <li>Item</li>
+      <Stack data-testid="stack" direction="row" gap={1} align="center" wrap>
+        <span>A</span>
       </Stack>,
     );
-    expect(screen.getByRole("list")).toContainElement(
-      screen.getByRole("listitem"),
-    );
+    const stack = screen.getByTestId("stack");
+    expect(stack).toHaveClass("row", "gap1", "alignCenter", "wrap");
+    expect(stack).not.toHaveClass("column", "gap3");
   });
 
-  it("maps `gap` to a space token", () => {
+  it("renders as another element and keeps its native props", () => {
     render(
-      <Stack gap={4}>
-        <p>Spaced</p>
+      <Stack as="ul" aria-label="Fruit">
+        <li>Apple</li>
       </Stack>,
     );
-    const stack = screen.getByText("Spaced").parentElement as HTMLElement;
-    expect(stack.style.getPropertyValue("--stack-gap")).toBe("var(--space-4)");
+    const list = screen.getByRole("list", { name: "Fruit" });
+    expect(list).toContainElement(screen.getByRole("listitem"));
+  });
+
+  it("merges className and forwards ref", () => {
+    const ref = createRef<HTMLElement>();
+    render(
+      <Stack as="section" ref={ref} className="extra" aria-label="Region">
+        <p>Inside</p>
+      </Stack>,
+    );
+    const region = screen.getByRole("region", { name: "Region" });
+    expect(region).toHaveClass("stack", "extra");
+    expect(ref.current).toBe(region);
   });
 
   it("has no accessibility violations", async () => {
