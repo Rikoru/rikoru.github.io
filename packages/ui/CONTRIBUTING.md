@@ -10,6 +10,7 @@ src/
   Button.tsx          component + its cva recipe + exported types
   Button.module.css   one class per variant value, tokens only
   Button.test.tsx     behaviour + accessibility tests
+  Button.stories.tsx  one story per state, for Storybook
   index.ts            add the component, its recipe and its types here
 ```
 
@@ -75,10 +76,25 @@ Query by role and accessible name (`getByRole("button", { name: "Save" })`)
 before falling back to text or test ids. Tests see readable class names
 (`styles.sizeSm` → `sizeSm`).
 
+## Stories
+
+Every component ships with a `*.stories.tsx` (CSF 3, `satisfies Meta<typeof X>`):
+
+1. A `Default` story driven by controls
+2. One story per variant group that renders every value side by side
+3. One story per interactive state that matters (focus, hover, disabled,
+   loading); use a `play` function from `storybook/test` to reach it
+4. A story for each semantic use of `as` worth showing
+
+The a11y addon fails a story with violations, so check its panel while you
+work. Stories are the examples the docs and screenshot tests will reuse, so
+keep them free of mock data that only makes sense in Storybook.
+
 ## Before opening a PR
 
 ```sh
 pnpm --filter @portfolio/ui test
+pnpm storybook            # check every story and the a11y panel
 pnpm lint && pnpm typecheck
 pnpm build && pnpm a11y   # contrast and page-level checks in a real browser
 ```

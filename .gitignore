@@ -11,3 +11,4 @@ next-env.d.ts
 # misc
 *.tsbuildinfo
 .DS_Store
+storybook-static/

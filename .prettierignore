@@ -3,3 +3,4 @@ pnpm-lock.yaml
 out/
 # generated
 packages/tokens/src/tokens.css
+storybook-static/

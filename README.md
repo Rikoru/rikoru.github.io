@@ -18,7 +18,8 @@ Requires Node 22 and pnpm (`corepack enable`).
 ```sh
 pnpm install
 pnpm dev          # http://localhost:3000
-pnpm build        # static export to apps/site/out
+pnpm storybook    # http://localhost:6006
+pnpm build        # static export to apps/site/out, Storybook in out/storybook
 pnpm lint
 pnpm typecheck
 pnpm test         # unit tests in every package
@@ -40,6 +41,15 @@ Run `pnpm --filter @portfolio/ui test:watch` while working. Each component
 test should cover behaviour and end with
 `await expect(container).toHaveNoAxeViolations()`. Colour contrast is
 checked separately in a real browser by `pnpm a11y`.
+
+### Storybook
+
+Storybook lives in `packages/ui` and shows every state of every component,
+plus the tokens, with a toolbar to switch light and dark. Stories sit next to
+their component as `*.stories.tsx`. `pnpm build` builds it into
+`apps/site/out/storybook`, so it is published at
+[mirela.ca/storybook/](https://mirela.ca/storybook/). Its autodocs are off:
+the component docs will live on the site.
 
 ### Git hooks
 

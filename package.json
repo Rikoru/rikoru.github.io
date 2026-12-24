@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "pnpm --filter site dev",
-    "build": "pnpm --filter site build",
+    "storybook": "pnpm --filter @portfolio/ui storybook",
+    "build": "pnpm --filter site build && pnpm build:storybook",
+    "build:storybook": "pnpm --filter @portfolio/ui exec storybook build -o ../../apps/site/out/storybook --quiet",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
