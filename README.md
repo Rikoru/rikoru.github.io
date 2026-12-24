@@ -52,6 +52,18 @@ their component as `*.stories.tsx`. `pnpm build` builds it into
 [mirela.ca/storybook/](https://mirela.ca/storybook/). Its autodocs are off:
 the component docs will live on the site.
 
+### Component docs
+
+Docs pages live at `/docs/` in the site, written in MDX
+(`apps/site/app/docs/<name>/page.mdx`). Each page renders the component's
+stories with `<Example stories={stories} name="Sizes" />`, so examples come
+from the same stories the visual tests screenshot. The JSX under each
+example is generated from the rendered story.
+
+`<PropsTable of="Text" />` reads `packages/ui/src/docgen.json`, which
+`pnpm --filter @portfolio/ui docgen` generates from the component types.
+A ui test fails if it is out of date, like the tokens CSS.
+
 ### Visual tests
 
 `packages/ui/visual` screenshots every Storybook story in light and dark,

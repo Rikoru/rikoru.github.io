@@ -1,0 +1,75 @@
+import * as stories from "@portfolio/ui/stories/Stack";
+import { Example } from "@/components/docs/Example";
+import { PropsTable } from "@/components/docs/PropsTable";
+
+export const metadata = {
+  title: "Stack",
+  description:
+    "Stack is the layout primitive in @portfolio/ui: a flex column or row with gaps from the spacing tokens.",
+  alternates: { canonical: "/docs/stack/" },
+};
+
+# Stack
+
+Stack lays out its children in a column or a row, with a gap from the
+`space` token scale. It owns the space between elements, so the elements
+themselves don't need margins.
+
+```tsx
+import { Stack } from "@portfolio/ui";
+```
+
+<Example stories={stories} name="Column" />
+
+## Direction
+
+<Example stories={stories} name="Row" />
+
+## Gap
+
+Six steps, from `space-1` (0.25rem) to `space-6` (5rem). The default is 3.
+
+<Example stories={stories} name="Gaps" />
+
+## Alignment
+
+`align` sets the cross axis: horizontal in a column, vertical in a row.
+
+<Example stories={stories} name="Alignments" />
+
+## Wrap
+
+<Example stories={stories} name="Wrap" />
+
+## Semantic lists
+
+<Example stories={stories} name="AsList" />
+
+## Usage
+
+### Do
+
+- Use Stack for the space between siblings, and nest stacks for different
+  rhythms, such as a tight gap inside a card and a larger one between cards.
+- Use `as="ul"` or `as="ol"` when the children are a list, so screen readers
+  announce the count.
+- Use `wrap` for rows of tags or links that must reflow on small screens.
+
+### Don't
+
+- Don't add margins to children to fix spacing. Change the gap instead.
+- Don't use Stack for two-dimensional layouts. Use CSS grid for those.
+- Don't reverse the visual order with CSS. Keyboard and screen reader order
+  follow the source.
+
+## Accessibility
+
+- Stack renders a `div` by default, so it adds no meaning. Pass `as` when
+  the group has one, such as a list or a `nav`.
+- With `wrap`, reading order stays the source order at every width.
+
+## Props
+
+Stack also passes through every attribute of the element it renders.
+
+<PropsTable of="Stack" />

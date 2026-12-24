@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./docgen.json": "./src/docgen.json",
+    "./stories/*": "./src/*.stories.tsx"
   },
   "scripts": {
     "lint": "eslint .",
@@ -15,7 +17,8 @@
     "build-storybook": "storybook build -o storybook-static --quiet",
     "visual": "sh visual/docker.sh",
     "visual:update": "sh visual/docker.sh --update-snapshots=all",
-    "visual:ci": "playwright test -c visual/playwright.config.ts"
+    "visual:ci": "playwright test -c visual/playwright.config.ts",
+    "docgen": "node scripts/docgen.ts"
   },
   "peerDependencies": {
     "react": "^19.0.0"
@@ -39,6 +42,7 @@
     "eslint-plugin-storybook": "11.1.0",
     "jsdom": "^31.3.0",
     "react": "^19.2.0",
+    "react-docgen-typescript": "2.4.0",
     "react-dom": "^19.3.1",
     "storybook": "11.1.0",
     "typescript": "^5.9.0",

@@ -6,5 +6,6 @@ import type { ComponentPropsWithRef, ElementType } from "react";
  * redefines. `ref` is a normal prop in React 19 and is typed for `E`.
  */
 export type PolymorphicProps<E extends ElementType, P = object> = P & {
+  /** The element or component to render, for meaning (`h2`, `ul`, a router link). */
   as?: E;
 } & Omit<ComponentPropsWithRef<E>, keyof P | "as">;
