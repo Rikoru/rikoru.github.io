@@ -16,7 +16,9 @@
     "format:check": "prettier --check .",
     "a11y": "pnpm --filter site a11y",
     "prepare": "simple-git-hooks",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "visual": "pnpm --filter @portfolio/ui visual",
+    "visual:update": "pnpm --filter @portfolio/ui visual:update"
   },
   "devDependencies": {
     "lint-staged": "^17.7.0",

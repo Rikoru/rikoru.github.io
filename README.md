@@ -24,6 +24,7 @@ pnpm lint
 pnpm typecheck
 pnpm test         # unit tests in every package
 pnpm a11y         # axe checks on the built pages, light and dark
+pnpm visual       # screenshot + axe tests over every story (needs Docker)
 pnpm format
 ```
 
@@ -50,6 +51,27 @@ their component as `*.stories.tsx`. `pnpm build` builds it into
 `apps/site/out/storybook`, so it is published at
 [mirela.ca/storybook/](https://mirela.ca/storybook/). Its autodocs are off:
 the component docs will live on the site.
+
+### Visual tests
+
+`packages/ui/visual` screenshots every Storybook story in light and dark,
+and runs axe on it with colour contrast on. Interactive states (focus,
+hover) are reached in the test before the screenshot.
+
+Screenshots only match when they come from the same browser and fonts, so
+the tests always run in the pinned Playwright Docker image, locally and in
+CI. Baselines live in `packages/ui/visual/__screenshots__`.
+
+- `pnpm visual` compares against the baselines. A failed run leaves the
+  expected, actual and diff images in `packages/ui/visual/test-results`.
+- `pnpm visual:update` rewrites the baselines after an intended change.
+  Review the changed PNGs in the PR diff before you commit them.
+- No Docker? Run the **Build and deploy** workflow by hand on your branch
+  with **update_baselines** ticked, then download the `visual-baselines`
+  artifact into `packages/ui/visual/__screenshots__`.
+
+On a PR, a failed visual job uploads a `visual-report` artifact with the
+HTML report and the diffs. Deploys wait for the visual job to pass.
 
 ### Git hooks
 

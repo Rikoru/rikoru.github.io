@@ -12,12 +12,17 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o storybook-static --quiet"
+    "build-storybook": "storybook build -o storybook-static --quiet",
+    "visual": "sh visual/docker.sh",
+    "visual:update": "sh visual/docker.sh --update-snapshots=all",
+    "visual:ci": "playwright test -c visual/playwright.config.ts"
   },
   "peerDependencies": {
     "react": "^19.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "@portfolio/tokens": "workspace:*",
     "@storybook/addon-a11y": "11.1.0",
     "@storybook/react-vite": "11.1.0",
