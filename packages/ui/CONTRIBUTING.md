@@ -99,8 +99,16 @@ PNGs. If a state needs a pointer or keyboard to reach it, add it to
 Every component gets a page at `apps/site/app/docs/<name>/page.mdx`. Copy
 `text/page.mdx`: a one-paragraph summary, the import, an `<Example>` per
 story worth showing, **Usage** with Do and Don't lists, **Accessibility**,
-and `<PropsTable>`. Add the page to `apps/site/content/docs.ts` and to the
-sitemap and a11y page lists.
+and `<PropsTable>`. Then:
+
+- add it to `docsPages` in `apps/site/content/docs.ts` (and remove the
+  component from `docsPending`)
+- import its stories in `apps/site/components/docs/registry.ts`, for the
+  Markdown copy and `llms.txt`
+- add `alternates.types` for the Markdown copy in the page's `metadata`
+- add the page to the sitemap and the a11y page list
+
+`pnpm test` runs the docs check, which lists anything still missing.
 
 After changing a component's props or JSDoc, run
 `pnpm --filter @portfolio/ui docgen` and commit `src/docgen.json`.

@@ -2,7 +2,10 @@ export const metadata = {
   title: "Docs",
   description:
     "Docs for @portfolio/ui, the React design system behind mirela.ca: tokens, components, usage rules and props.",
-  alternates: { canonical: "/docs/" },
+  alternates: {
+    canonical: "/docs/",
+    types: { "text/markdown": "/docs/index.md" },
+  },
 };
 
 # Docs
@@ -20,6 +23,9 @@ is tested for behaviour, accessibility and visual changes.
   request, so a state can't be documented without also being tested.
 - Props tables are generated from the TypeScript types, so they can't
   drift from the code.
+- Every page has a Markdown copy (add `index.md` to its URL), indexed in
+  [llms.txt](/llms.txt) for language models. They're generated from the
+  same MDX, so they can't drift either.
 - [Storybook](/storybook/) is the workbench for checking every state, with
   a light and dark toggle.
 

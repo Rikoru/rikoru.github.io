@@ -7,7 +7,10 @@ export const metadata: Metadata = {
   title: "Tokens",
   description:
     "Design tokens for @portfolio/ui: colour themes, spacing, type, radius, shadow and motion, as CSS custom properties.",
-  alternates: { canonical: "/docs/tokens/" },
+  alternates: {
+    canonical: "/docs/tokens/",
+    types: { "text/markdown": "/docs/tokens/index.md" },
+  },
 };
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);

@@ -15,9 +15,14 @@ function attribute(name: string, value: unknown): string | null {
   if (value === true) return name;
   if (typeof value === "string") return `${name}=${JSON.stringify(value)}`;
   if (isValidElement(value)) return null;
-  return `${name}={${JSON.stringify(value)
-    .replace(/"([a-zA-Z_$][\w$]*)":/g, "$1: ")
-    .replace(/,/g, ", ")}}`;
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value).map(
+      ([k, v]) =>
+        `${/^[a-zA-Z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${JSON.stringify(v)}`,
+    );
+    return `${name}={{ ${entries.join(", ")} }}`;
+  }
+  return `${name}={${JSON.stringify(value)}}`;
 }
 
 export function toJsx(node: ReactNode, depth = 0): string {
