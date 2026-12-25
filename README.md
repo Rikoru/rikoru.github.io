@@ -64,6 +64,14 @@ example is generated from the rendered story.
 `pnpm --filter @portfolio/ui docgen` generates from the component types.
 A ui test fails if it is out of date, like the tokens CSS.
 
+Every docs page also has a Markdown copy at `/docs/<name>/index.md`, and
+[`/llms.txt`](https://mirela.ca/llms.txt) indexes them for language models
+([llmstxt.org](https://llmstxt.org/)). Both are generated at build time
+from the same MDX: `<Example>` becomes a code block and `<PropsTable>` a
+Markdown table. `pnpm test` runs a docs check that fails when a component
+exported from `@portfolio/ui` has no story, page or nav entry, unless it's
+listed in `docsPending` in `apps/site/content/docs.ts`.
+
 ### Visual tests
 
 `packages/ui/visual` screenshots every Storybook story in light and dark,

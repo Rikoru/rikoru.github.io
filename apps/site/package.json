@@ -2,11 +2,13 @@
   "name": "site",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc -p .",
+    "test": "node scripts/check-docs.mts",
     "a11y": "node scripts/a11y.mjs"
   },
   "dependencies": {
@@ -18,10 +20,15 @@
     "next": "^16.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "3.1.1",
+    "remark-parse": "11.0.0",
+    "remark-stringify": "11.0.0",
+    "unified": "11.0.5"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",

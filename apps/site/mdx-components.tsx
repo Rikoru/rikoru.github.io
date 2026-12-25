@@ -11,8 +11,11 @@ const components: MDXComponents = {
   h3: (props) => <Text as="h3" size="lg" weight="semibold" {...props} />,
   p: (props) => <Text {...props} />,
   a: ({ href = "", children, ...props }: ComponentProps<"a">) =>
-    // Storybook is a separate static app, so it needs a full page load.
-    href.startsWith("/") && !href.startsWith("/storybook") ? (
+    // Storybook and plain files (llms.txt) aren't Next routes, so they
+    // need a full page load.
+    href.startsWith("/") &&
+    !href.startsWith("/storybook") &&
+    !/\.\w+$/.test(href) ? (
       <Link as={NextLink} href={href} {...props}>
         {children}
       </Link>
