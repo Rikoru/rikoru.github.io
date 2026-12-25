@@ -1,0 +1,129 @@
+{
+  "Link": {
+    "description": "Text link. Renders an `<a>` by default; pass a router link as `as` for\nclient-side navigation.",
+    "props": [
+      {
+        "name": "as",
+        "type": "ElementType",
+        "required": false,
+        "defaultValue": null,
+        "description": "The element or component to render, for meaning (`h2`, `ul`, a router link)."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "external",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Opens in a new tab with `rel=\"noopener noreferrer\"`, shows a small\narrow, and tells screen reader users it opens a new tab."
+      },
+      {
+        "name": "tone",
+        "type": "\"accent\" | \"inherit\" | \"muted\"",
+        "required": false,
+        "defaultValue": "\"accent\"",
+        "description": ""
+      },
+      {
+        "name": "underline",
+        "type": "\"always\" | \"hover\"",
+        "required": false,
+        "defaultValue": "\"always\"",
+        "description": ""
+      }
+    ]
+  },
+  "Stack": {
+    "description": "Lays out children in a column (or row) with token-based spacing.",
+    "props": [
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "as",
+        "type": "ElementType",
+        "required": false,
+        "defaultValue": null,
+        "description": "The element or component to render, for meaning (`h2`, `ul`, a router link)."
+      },
+      {
+        "name": "direction",
+        "type": "\"column\" | \"row\"",
+        "required": false,
+        "defaultValue": "\"column\"",
+        "description": ""
+      },
+      {
+        "name": "gap",
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "required": false,
+        "defaultValue": "3",
+        "description": ""
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ]
+  },
+  "Text": {
+    "description": "Typography primitive. Pick the element for meaning with `as` and the look\nwith variants, so a visually small heading is still an `h2`.",
+    "props": [
+      {
+        "name": "as",
+        "type": "ElementType",
+        "required": false,
+        "defaultValue": null,
+        "description": "The element or component to render, for meaning (`h2`, `ul`, a router link)."
+      },
+      {
+        "name": "leading",
+        "type": "\"tight\" | \"normal\"",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "mono",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"base\" | \"lg\" | \"xl\" | \"2xl\"",
+        "required": false,
+        "defaultValue": "\"base\"",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"muted\" | \"accent\"",
+        "required": false,
+        "defaultValue": "\"default\"",
+        "description": ""
+      },
+      {
+        "name": "weight",
+        "type": "\"regular\" | \"medium\" | \"semibold\" | \"bold\"",
+        "required": false,
+        "defaultValue": "\"regular\"",
+        "description": ""
+      }
+    ]
+  }
+}

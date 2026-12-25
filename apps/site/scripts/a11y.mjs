@@ -8,7 +8,15 @@ import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 
 const root = fileURLToPath(new URL("../out/", import.meta.url));
-const pages = ["/", "/etc/", "/does-not-exist/"];
+const pages = [
+  "/",
+  "/etc/",
+  "/docs/",
+  "/docs/tokens/",
+  "/docs/text/",
+  "/docs/stack/",
+  "/does-not-exist/",
+];
 const types = {
   ".html": "text/html",
   ".css": "text/css",

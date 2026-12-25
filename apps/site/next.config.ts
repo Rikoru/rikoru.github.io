@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -9,6 +10,11 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // Workspace packages ship TypeScript source.
   transpilePackages: ["@portfolio/ui", "@portfolio/tokens"],
+  // Docs pages are written in MDX (app/docs/**/page.mdx).
+  pageExtensions: ["ts", "tsx", "mdx"],
 };
 
-export default nextConfig;
+// Plugins are passed by name so they work with Turbopack.
+const withMDX = createMDX({ options: { remarkPlugins: ["remark-gfm"] } });
+
+export default withMDX(nextConfig);

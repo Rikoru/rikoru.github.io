@@ -94,6 +94,17 @@ A new story needs a baseline: run `pnpm visual:update` and commit the new
 PNGs. If a state needs a pointer or keyboard to reach it, add it to
 `interactions` or `hovers` in `visual/stories.spec.ts`.
 
+## Docs
+
+Every component gets a page at `apps/site/app/docs/<name>/page.mdx`. Copy
+`text/page.mdx`: a one-paragraph summary, the import, an `<Example>` per
+story worth showing, **Usage** with Do and Don't lists, **Accessibility**,
+and `<PropsTable>`. Add the page to `apps/site/content/docs.ts` and to the
+sitemap and a11y page lists.
+
+After changing a component's props or JSDoc, run
+`pnpm --filter @portfolio/ui docgen` and commit `src/docgen.json`.
+
 ## Before opening a PR
 
 ```sh

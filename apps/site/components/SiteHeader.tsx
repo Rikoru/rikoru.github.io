@@ -17,6 +17,9 @@ export function SiteHeader() {
             <Link href="/#work">Work</Link>
           </li>
           <li>
+            <Link href="/docs/">Docs</Link>
+          </li>
+          <li>
             <Link href="/etc/">Etc</Link>
           </li>
         </ul>

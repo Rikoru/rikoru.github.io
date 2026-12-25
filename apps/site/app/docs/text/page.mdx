@@ -1,0 +1,85 @@
+import * as stories from "@portfolio/ui/stories/Text";
+import { Example } from "@/components/docs/Example";
+import { PropsTable } from "@/components/docs/PropsTable";
+
+export const metadata = {
+  title: "Text",
+  description:
+    "Text is the typography primitive in @portfolio/ui: semantic element via as, look via size, weight, tone and leading.",
+  alternates: { canonical: "/docs/text/" },
+};
+
+# Text
+
+Text sets type from the token scale. Pick the element for meaning with `as`,
+and the look with variants, so a visually small heading is still an `h2`.
+
+```tsx
+import { Text } from "@portfolio/ui";
+```
+
+<Example stories={stories} name="Default" />
+
+## Sizes
+
+Five steps from the `text` token scale. `xl` and `2xl` default to tight
+leading, because display sizes look loose with body line height.
+
+<Example stories={stories} name="Sizes" />
+
+## Weights
+
+<Example stories={stories} name="Weights" />
+
+## Tones
+
+`muted` is for secondary text such as dates and captions. `accent` is for
+short emphasis, never for whole paragraphs.
+
+<Example stories={stories} name="Tones" />
+
+## Leading
+
+<Example stories={stories} name="Leading" />
+
+## Mono
+
+For code, commands and values that need to line up.
+
+<Example stories={stories} name="Mono" />
+
+## Semantic headings
+
+<Example stories={stories} name="SemanticHeading" />
+
+## Usage
+
+### Do
+
+- Choose `as` from the document outline first, then size from the design.
+  One `h1` per page, and no skipped heading levels.
+- Use `tone="muted"` for supporting text, and keep body copy at `default`.
+- Let Text own typography, and put spacing on the parent with
+  [Stack](/docs/stack/).
+
+### Don't
+
+- Don't pick a heading element for its size. Use `<Text as="p" size="xl">`
+  for large text that isn't a heading.
+- Don't set `font-size` or `color` with `className` or `style`. If a step is
+  missing, add a token.
+- Don't use `accent` for long text. It's for a word or a short phrase.
+
+## Accessibility
+
+- Text renders a `p` by default, so it is safe inside running content. Use
+  `as="span"` inside inline contexts such as buttons and links.
+- Every tone meets WCAG AA contrast on the page background in light and
+  dark. The visual tests check this in a real browser.
+- Sizes use `rem`, so they follow the reader's browser font size.
+
+## Props
+
+Text also passes through every attribute of the element it renders.
+
+<PropsTable of="Text" />
