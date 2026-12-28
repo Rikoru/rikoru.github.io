@@ -61,6 +61,22 @@ export type ButtonVariants = VariantProps<typeof buttonVariants>;
   `<div role="button">`).
 - Document the component with a one-line JSDoc summary and an `@example`.
 
+## Motion
+
+Motion follows one reduced-motion policy, and `src/motion-policy.test.ts`
+fails on any `*.module.css` that breaks it, with the file and line:
+
+- Durations and easings come from tokens (`var(--duration-fast)`,
+  `var(--easing-enter)`), never raw `ms` or `cubic-bezier()` values. See
+  `/docs/tokens/` for what each one is for.
+- Transitions that only change colour, opacity, underline, outline or
+  shadow are fine for everyone.
+- Anything that moves (transform, size, position, `all`, keyframe
+  animations) goes inside `@media (prefers-reduced-motion: no-preference)`,
+  so readers who asked for less motion get the end state straight away.
+- Never set a duration to 0 for reduced motion: a 0ms transition skips
+  `transitionend`, which breaks code that waits for it.
+
 ## Tests
 
 Every component ships with a `*.test.tsx` that covers:

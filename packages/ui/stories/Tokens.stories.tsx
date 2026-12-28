@@ -1,4 +1,4 @@
-import { color, scales, vars } from "@portfolio/tokens";
+import { color, motionUsage, scales, vars } from "@portfolio/tokens";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
 import { Stack, Text } from "../src";
@@ -112,6 +112,35 @@ export const RadiusAndShadow: Story = {
           <Text size="sm" mono>
             shadow-{step}
           </Text>
+        </Stack>
+      ))}
+    </Stack>
+  ),
+};
+
+/** Motion tokens and what each is for. Motion itself follows the
+ * reduced-motion policy in CONTRIBUTING.md. */
+export const Motion: Story = {
+  render: () => (
+    <Stack gap={4}>
+      {(["duration", "easing"] as const).map((group) => (
+        <Stack key={group} gap={2}>
+          <Text as="h2" size="lg" weight="semibold">
+            {group}
+          </Text>
+          {Object.entries(scales[group]).map(([step, value]) => (
+            <Stack key={step} direction="row" gap={3} align="center">
+              <Text size="sm" mono style={{ width: "9rem" }}>
+                {group}-{step}
+              </Text>
+              <Text size="sm" mono tone="muted" style={{ width: "14rem" }}>
+                {value}
+              </Text>
+              <Text size="sm">
+                {(motionUsage[group] as Record<string, string>)[step]}
+              </Text>
+            </Stack>
+          ))}
         </Stack>
       ))}
     </Stack>

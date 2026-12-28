@@ -1,7 +1,7 @@
 import { varName } from "./css.ts";
 import { color, scales } from "./tokens.ts";
 
-export { color, scales } from "./tokens.ts";
+export { color, motionUsage, scales } from "./tokens.ts";
 export type { ColorTheme, Scales } from "./tokens.ts";
 
 type VarMap<T> = { readonly [K in keyof T]: string };

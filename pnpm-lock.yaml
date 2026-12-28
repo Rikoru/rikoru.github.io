@@ -37,7 +37,7 @@ importers:
         version: link:../../packages/ui
       next:
         specifier: ^16.5.1
-        version: 16.5.1(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.1(@playwright/test@1.66.0)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -83,7 +83,7 @@ importers:
         version: 9.39.5
       eslint-config-next:
         specifier: ^16.5.1
-        version: 16.5.1(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint@9.39.5)(typescript@5.9.3)
+        version: 16.5.1(eslint@9.39.5)(typescript@5.9.3)
       playwright:
         specifier: ^1.66.0
         version: 1.66.0
@@ -156,13 +156,16 @@ importers:
         version: 9.39.5
       eslint-config-next:
         specifier: ^16.5.1
-        version: 16.5.1(eslint@9.39.5)(typescript@5.9.3)
+        version: 16.5.1(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint@9.39.5)(typescript@5.9.3)
       eslint-plugin-storybook:
         specifier: 11.1.0
         version: 11.1.0(eslint@9.39.5)(typescript@5.9.3)
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0
+      postcss:
+        specifier: 8.5.35
+        version: 8.5.35
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -6276,7 +6279,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next@16.5.1(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.1(@playwright/test@1.66.0)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.1
       '@next/safe-image-optimization': 0.0.5
@@ -6286,7 +6289,7 @@ snapshots:
       postcss: 8.5.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      styled-jsx: 5.1.6(@babel/core@7.29.19)(react@19.3.1)
+      styled-jsx: 5.1.6(react@19.3.1)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.5.1
       '@next/swc-darwin-x64': 16.5.1
@@ -6881,12 +6884,10 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.10
 
-  styled-jsx@5.1.6(@babel/core@7.29.19)(react@19.3.1):
+  styled-jsx@5.1.6(react@19.3.1):
     dependencies:
       client-only: 0.0.1
       react: 19.3.1
-    optionalDependencies:
-      '@babel/core': 7.29.19
 
   supports-color@7.2.0:
     dependencies:
