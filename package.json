@@ -18,7 +18,8 @@
     "prepare": "simple-git-hooks",
     "test": "pnpm -r test",
     "visual": "pnpm --filter @portfolio/ui visual",
-    "visual:update": "pnpm --filter @portfolio/ui visual:update"
+    "visual:update": "pnpm --filter @portfolio/ui visual:update",
+    "lighthouse": "pnpm --filter site lighthouse"
   },
   "devDependencies": {
     "lint-staged": "^17.7.0",

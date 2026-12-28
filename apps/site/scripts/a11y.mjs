@@ -6,17 +6,11 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { sitePages } from "../content/pages.ts";
 
 const root = fileURLToPath(new URL("../out/", import.meta.url));
-const pages = [
-  "/",
-  "/etc/",
-  "/docs/",
-  "/docs/tokens/",
-  "/docs/text/",
-  "/docs/stack/",
-  "/does-not-exist/",
-];
+// Every site page, plus the 404 page.
+const pages = [...sitePages, "/does-not-exist/"];
 const types = {
   ".html": "text/html",
   ".css": "text/css",

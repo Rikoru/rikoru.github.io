@@ -16,3 +16,6 @@ storybook-static/
 # visual tests
 packages/ui/visual/test-results/
 packages/ui/visual/report/
+
+# Lighthouse CI
+.lighthouseci/

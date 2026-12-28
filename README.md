@@ -24,6 +24,7 @@ pnpm lint
 pnpm typecheck
 pnpm test         # unit tests in every package
 pnpm a11y         # axe checks on the built pages, light and dark
+pnpm lighthouse   # Lighthouse budget on the built pages
 pnpm visual       # screenshot + axe tests over every story (needs Docker)
 pnpm format
 ```
@@ -92,6 +93,31 @@ CI. Baselines live in `packages/ui/visual/__screenshots__`.
 
 On a PR, a failed visual job uploads a `visual-report` artifact with the
 HTML report and the diffs. Deploys wait for the visual job to pass.
+
+### Lighthouse budget
+
+`pnpm lighthouse` runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
+three times on every page in `apps/site/content/pages.ts` and checks the
+median run against the budget in `apps/site/scripts/lighthouse.mjs`:
+
+| Check                              | Fails the build at |
+| ---------------------------------- | ------------------ |
+| Accessibility, SEO, best practices | below 100          |
+| Performance                        | below 90           |
+| Largest Contentful Paint           | over 2.5s          |
+| Cumulative Layout Shift            | over 0.1           |
+| Script transferred                 | over 170 KB        |
+| Total transferred                  | over 250 KB        |
+
+Total Blocking Time over 200ms is a warning only, because it varies most
+between runs. This is a lab budget with Lighthouse's simulated mobile
+throttling, not real-user data. CI runs it after `pnpm a11y` and keeps the
+HTML reports as the `lighthouse-reports` artifact; nothing is uploaded to
+Lighthouse's public storage. To change a threshold, edit `assertions` in
+the script and say why in the PR.
+
+The sitemap, `pnpm a11y` and Lighthouse all read the page list in
+`content/pages.ts`, so a new page is covered by all three.
 
 ### Git hooks
 
