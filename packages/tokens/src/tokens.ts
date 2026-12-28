@@ -75,12 +75,16 @@ export const scales = {
     1: "0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1)",
     2: "0 4px 12px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06)",
   },
+  // Motion: see the reduced-motion policy in packages/ui/CONTRIBUTING.md.
   duration: {
     fast: "120ms",
     normal: "200ms",
+    slow: "320ms",
   },
   easing: {
     standard: "cubic-bezier(0.2, 0, 0, 1)",
+    enter: "cubic-bezier(0, 0, 0, 1)",
+    exit: "cubic-bezier(0.3, 0, 1, 1)",
   },
   "content-width": {
     "": "46rem",
@@ -88,3 +92,19 @@ export const scales = {
 } satisfies Record<string, Record<string, string>>;
 
 export type Scales = typeof scales;
+
+/** What each motion token is for, shown in the docs and Storybook. */
+export const motionUsage = {
+  duration: {
+    fast: "Hover and focus feedback: colour, underline",
+    normal: "Small state changes: pressed, checked, a chevron turning",
+    slow: "Larger surfaces appearing: a listbox, a disclosure opening",
+  },
+  easing: {
+    standard: "Anything that changes in place",
+    enter: "Things arriving: starts fast, settles slowly",
+    exit: "Things leaving: starts slowly, ends fast",
+  },
+} satisfies {
+  [G in "duration" | "easing"]: Record<keyof Scales[G], string>;
+};

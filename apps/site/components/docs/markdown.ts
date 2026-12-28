@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { color, scales } from "@portfolio/tokens";
+import { color, motionUsage, scales } from "@portfolio/tokens";
 import docgen from "@portfolio/ui/docgen.json";
 import type { Root, RootContent } from "mdast";
 import remarkGfm from "remark-gfm";
@@ -9,6 +9,7 @@ import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
 import { unified } from "unified";
 import { docsHref, docsPages, type DocsPage } from "@/content/docs";
+import { motionPolicy } from "@/content/motion";
 import { profile } from "@/content/profile";
 import { toJsx } from "./jsx";
 import { storiesByComponent } from "./registry";
@@ -96,19 +97,25 @@ function tokensMarkdown(page: DocsPage): string {
       return [`\`${v("color", k)}\``, color.light[key], color.dark[key]];
     }),
   );
-  const groups = Object.entries(scales).map(
-    ([group, values]) =>
-      `## ${group}\n\n${table(
-        ["Variable", "Value"],
-        Object.entries(values).map(([k, val]) => [`\`${v(group, k)}\``, val]),
-      )}`,
-  );
+  const groups = Object.entries(scales).map(([group, values]) => {
+    const usage = (motionUsage as Record<string, Record<string, string>>)[
+      group
+    ];
+    const rows = Object.entries(values).map(([k, val]) => [
+      `\`${v(group, k)}\``,
+      val,
+      ...(usage ? [usage[k] ?? ""] : []),
+    ]);
+    const head = ["Variable", "Value", ...(usage ? ["Use it for"] : [])];
+    return `## ${group}\n\n${table(head, rows)}`;
+  });
   return [
     `# ${page.label}`,
     page.description,
     'Components only use these variables, never raw values. Colours follow the system theme; `data-theme="light"` or `"dark"` on any element forces one.',
     `## color\n\n${colours}`,
     ...groups,
+    `## Reduced motion\n\n${motionPolicy.map((rule) => `- ${rule}`).join("\n")}`,
   ].join("\n\n");
 }
 

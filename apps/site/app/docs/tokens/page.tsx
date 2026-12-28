@@ -1,7 +1,8 @@
-import { color, scales, type ColorTheme } from "@portfolio/tokens";
+import { color, motionUsage, scales, type ColorTheme } from "@portfolio/tokens";
 import { Stack, Text } from "@portfolio/ui";
 import type { Metadata } from "next";
 import styles from "@/components/docs/Docs.module.css";
+import { motionPolicy } from "@/content/motion";
 
 export const metadata: Metadata = {
   title: "Tokens",
@@ -35,6 +36,19 @@ function Swatch({ value }: { value: string }) {
   );
 }
 
+// `code` spans in plain strings: "use `all`" → use <code>all</code>.
+function withCode(text: string) {
+  return text.split(/`([^`]+)`/).map((part, i) =>
+    i % 2 ? (
+      <code key={i} className={styles.inlineCode}>
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
 function ScaleTable({
   group,
   values,
@@ -42,6 +56,7 @@ function ScaleTable({
   group: keyof typeof scales;
   values: Record<string, string>;
 }) {
+  const usage = (motionUsage as Record<string, Record<string, string>>)[group];
   return (
     <div className={styles.tableWrap}>
       <table className={styles.table}>
@@ -50,6 +65,7 @@ function ScaleTable({
           <tr>
             <th scope="col">Variable</th>
             <th scope="col">Value</th>
+            {usage && <th scope="col">Use it for</th>}
           </tr>
         </thead>
         <tbody>
@@ -61,6 +77,7 @@ function ScaleTable({
               <td>
                 <code>{value}</code>
               </td>
+              {usage && <td>{usage[key]}</td>}
             </tr>
           ))}
         </tbody>
@@ -157,6 +174,17 @@ export default function TokensPage() {
           />
         </Stack>
       ))}
+
+      <Text as="h2" size="xl" weight="bold">
+        Reduced motion
+      </Text>
+      <Stack as="ul" gap={2} style={{ margin: 0 }}>
+        {motionPolicy.map((rule) => (
+          <Text as="li" key={rule}>
+            {withCode(rule)}
+          </Text>
+        ))}
+      </Stack>
     </Stack>
   );
 }
