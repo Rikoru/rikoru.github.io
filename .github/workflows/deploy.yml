@@ -37,6 +37,13 @@ jobs:
       - run: pnpm build
       - run: pnpm --filter site exec playwright install --with-deps chromium
       - run: pnpm a11y
+      - run: pnpm lighthouse
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: apps/site/.lighthouseci/reports
+          if-no-files-found: ignore
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:

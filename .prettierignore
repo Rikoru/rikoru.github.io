@@ -6,3 +6,4 @@ packages/tokens/src/tokens.css
 storybook-static/
 packages/ui/visual/report/
 packages/ui/visual/test-results/
+.lighthouseci/
